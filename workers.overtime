@@ -1,0 +1,44 @@
+# İşçilər və onların iş saatları
+workers = [
+    ("Ali", 120),
+    ("Veli", 95),
+    ("Aysel", 150),
+    ("Murad", 110),
+    ("Leyla", 130),
+    ("Kamal", 160),
+    ("Nigar", 140),
+    ("Orxan", 100),
+    ("Rauf", 170),
+    ("Sevda", 125),
+    ("Tural", 105),
+    ("Gunay", 135),
+    ("Elvin", 155),
+    ("Sabina", 115),
+    ("Samir", 145),
+    ("Leman", 90),
+    ("Fidan", 80),
+    ("Emin", 175),
+    ("Zaur", 165),
+    ("Amin", 85)
+]
+
+# İlk 3 maksimum işçi
+max1 = ("", -1)
+max2 = ("", -1)
+max3 = ("", -1)
+
+for worker in workers:
+    if worker[1] > max1[1]:
+        max3 = max2
+        max2 = max1
+        max1 = worker
+    elif worker[1] > max2[1]:
+        max3 = max2
+        max2 = worker
+    elif worker[1] > max3[1]:
+        max3 = worker
+
+print("Ən çox işləyən 3 işçi:")
+print(max1[0], "-", max1[1], "saat")
+print(max2[0], "-", max2[1], "saat")
+print(max3[0], "-", max3[1], "saat")
